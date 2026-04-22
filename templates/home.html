@@ -1,0 +1,39 @@
+{% extends " base.html" %}
+
+{% block title %}Home Page{% endblock title%}
+
+{% block body %}Home Page
+<div class = "container">
+<h3>{{ heading }}</h3>
+ <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Age</th>
+      <th scope="col">Contact</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for person in people %}
+    <tr>
+      <th scope="row">1</th>
+      <td>{{ person.name }}</td>
+      <td>
+        {% if person.age < 18 %}
+          Minor
+        {% elif person.age < 50 %}
+          Adult
+        {% else %}
+          Senior
+        {% endif %}
+      </td>
+      <td>{{ person.age }}</td>
+      <td>{{ person.contact }}</td>
+    </tr>
+ {% endfor %}
+    
+  </tbody>
+</table>
+</div>
+{% endblock body%}
